@@ -1,0 +1,125 @@
+.board {
+  min-height: 100vh;
+  padding: 4rem 3rem;
+  background: #0B1220;
+  background-image:
+    linear-gradient(rgba(90, 140, 200, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 140, 200, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #D8E3F0;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.board__header {
+  margin-bottom: 3rem;
+}
+
+.board__label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: #5A8CC8;
+  margin-bottom: 0.5rem;
+}
+
+.board__title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.board__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.board__empty {
+  font-family: 'IBM Plex Mono', monospace;
+  color: #5A6B80;
+}
+
+.card {
+  position: relative;
+  border: 1px solid rgba(90, 140, 200, 0.25);
+  background: rgba(13, 22, 38, 0.6);
+  padding: 1.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: #5A8CC8;
+    transform: translateY(-2px);
+  }
+}
+
+.card__corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #5A8CC8;
+
+  &--tl {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+
+  &--br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
+.card__index {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: #5A8CC8;
+  margin-bottom: 0.75rem;
+}
+
+.card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.card__description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #A8B8CC;
+  margin: 0 0 1rem;
+}
+
+.card__stack {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: #5A8CC8;
+  margin: 0 0 1.25rem;
+}
+
+.card__links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.card__link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  color: #D8E3F0;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+
+  &:hover {
+    border-bottom-color: currentColor;
+  }
+
+  &--live {
+    color: #6FCF97;
+  }
+}

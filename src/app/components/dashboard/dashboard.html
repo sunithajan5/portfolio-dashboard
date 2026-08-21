@@ -1,0 +1,33 @@
+<section class="board">
+  <header class="board__header">
+    <span class="board__label">// portfolio_dashboard.projects</span>
+    <h1 class="board__title">Project Index</h1>
+  </header>
+
+  <div class="board__grid">
+    @for (project of projects(); track project.id) {
+      <article class="card">
+        <span class="card__corner card__corner--tl"></span>
+        <span class="card__corner card__corner--br"></span>
+
+        <span class="card__index">{{ project.id.toString().padStart(2, '0') }}</span>
+        <h2 class="card__title">{{ project.title }}</h2>
+        <p class="card__description">{{ project.description }}</p>
+        <p class="card__stack">{{ project.techStack }}</p>
+
+        <div class="card__links">
+          <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer" class="card__link">
+            Source →
+          </a>
+          @if (project.liveUrl) {
+            <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="card__link card__link--live">
+              Live →
+            </a>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="board__empty">No projects logged yet.</p>
+    }
+  </div>
+</section>
